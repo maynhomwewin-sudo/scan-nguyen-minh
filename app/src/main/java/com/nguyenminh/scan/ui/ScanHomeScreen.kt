@@ -182,7 +182,7 @@ fun ScanHomeScreen(
         AlertDialog(
             onDismissRequest = { docToDelete = null },
             title = { Text("Xóa tài liệu?") },
-            text = { Text("Bạn có chắc muốn xóa "${doc.name}" khỏi danh sách không?") },
+            text = { Text("Bạn có chắc muốn xóa '${doc.name}' khỏi danh sách không?") },
             confirmButton = {
                 TextButton(
                     onClick = {
@@ -235,7 +235,7 @@ private fun EmptyScanView(
         )
         Spacer(modifier = Modifier.height(8.dp))
         Text(
-            text = "Nhấn nút "Quét tài liệu" bên dưới để chụp giấy tờ, tự động cắt viền, làm nét chữ và xuất file PDF chia sẻ ngay.",
+            text = "Nhấn nút 'Quét tài liệu' bên dưới để chụp giấy tờ, tự động cắt viền, làm nét chữ và xuất file PDF chia sẻ ngay.",
             style = MaterialTheme.typography.bodyMedium,
             textAlign = TextAlign.Center,
             color = MaterialTheme.colorScheme.onSurfaceVariant
