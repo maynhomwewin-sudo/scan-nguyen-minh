@@ -70,6 +70,7 @@ import java.util.Locale
 fun ScanHomeScreen(
     documents: List<ScannedDocument>,
     onStartScan: () -> Unit,
+    onPickFromGallery: () -> Unit,
     onOpenDocument: (ScannedDocument) -> Unit,
     onShareDocument: (ScannedDocument) -> Unit,
     onSaveToDownloads: (ScannedDocument) -> Unit,
@@ -96,6 +97,20 @@ fun ScanHomeScreen(
             )
         },
         floatingActionButton = {
+            Column(
+                horizontalAlignment = Alignment.End,
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                androidx.compose.material3.SmallFloatingActionButton(
+                    onClick = onPickFromGallery,
+                    containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                    contentColor = MaterialTheme.colorScheme.onSecondaryContainer
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Description,
+                        contentDescription = "Chọn từ Thư viện"
+                    )
+                }
             ExtendedFloatingActionButton(
                 onClick = onStartScan,
                 icon = {
@@ -108,6 +123,7 @@ fun ScanHomeScreen(
                 containerColor = MaterialTheme.colorScheme.primary,
                 contentColor = MaterialTheme.colorScheme.onPrimary
             )
+            }
         }
     ) { innerPadding ->
         if (documents.isEmpty()) {
@@ -235,7 +251,7 @@ private fun EmptyScanView(
         )
         Spacer(modifier = Modifier.height(8.dp))
         Text(
-            text = "Nhấn nút 'Quét tài liệu' bên dưới để chụp giấy tờ, tự động cắt viền, làm nét chữ và xuất file PDF chia sẻ ngay.",
+            text = "Nhấn nút 'Quét tài liệu' bên dưới để tự chụp ảnh, kéo 4 góc cắt khít mép giấy, làm nét chữ và xuất file PDF chia sẻ ngay.",
             style = MaterialTheme.typography.bodyMedium,
             textAlign = TextAlign.Center,
             color = MaterialTheme.colorScheme.onSurfaceVariant

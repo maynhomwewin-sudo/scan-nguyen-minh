@@ -53,6 +53,11 @@ class ScanRepository(private val context: Context) {
             }
     }
 
+    fun createNewPdfFile(): File {
+        val timestamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault()).format(Date())
+        return File(scansDir, "TaiLieu_$timestamp.pdf")
+    }
+
     fun saveScannedPdf(sourceUri: Uri): File? {
         return try {
             val timestamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault()).format(Date())
